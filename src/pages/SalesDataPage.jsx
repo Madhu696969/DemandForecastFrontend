@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Check, Database, Download, FileSpreadsheet, Upload } from 'lucide-react'
 import FeatureGuide from '../components/FeatureGuide.jsx'
+import { apiUrl } from '../api.js'
 import { formatNumber } from '../utils/format.js'
 
 export default function SalesDataPage({
@@ -87,7 +88,7 @@ export default function SalesDataPage({
           </div>
         </div>
         <div className="upload-actions">
-          <a className="outline-button" href="/api/data/template" download>
+          <a className="outline-button" href={apiUrl('/api/data/template')} download>
             <Download size={15} /> CSV template
           </a>
           <input

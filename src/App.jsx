@@ -8,6 +8,7 @@ import RiskPage from './pages/RiskPage.jsx'
 import ImpactPage from './pages/ImpactPage.jsx'
 import SalesDataPage from './pages/SalesDataPage.jsx'
 import PublicPages from './pages/PublicPages.jsx'
+import { apiUrl } from './api.js'
 import './App.css'
 import './pages/pages.css'
 
@@ -21,7 +22,7 @@ const pageTitles = {
 }
 
 async function request(path, options) {
-  const response = await fetch(path, options)
+  const response = await fetch(apiUrl(path), { ...options, credentials: 'include' })
   const result = await response.json().catch(() => ({}))
   if (!response.ok) {
     const detail = Array.isArray(result.detail)

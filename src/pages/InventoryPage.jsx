@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { AlertTriangle, Download, Package, Upload } from 'lucide-react'
 import FeatureGuide from '../components/FeatureGuide.jsx'
 import InventoryTable from '../components/InventoryTable.jsx'
+import { apiUrl } from '../api.js'
 import { formatNumber } from '../utils/format.js'
 
 export default function InventoryPage({
@@ -53,10 +54,10 @@ export default function InventoryPage({
           </div>
         </div>
         <div className="upload-actions">
-          <a className="outline-button" href="/api/inventory/template" download>
+          <a className="outline-button" href={apiUrl('/api/inventory/template')} download>
             <Download size={15} /> CSV template
           </a>
-          <a className="outline-button" href="/api/inventory/demo" download>
+          <a className="outline-button" href={apiUrl('/api/inventory/demo')} download>
             <Download size={15} /> Demo CSV
           </a>
           <input

@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { ArrowRight, CircleHelp, Download, Upload } from 'lucide-react'
 import FeatureGuide from '../components/FeatureGuide.jsx'
+import { apiUrl } from '../api.js'
 import { formatNumber } from '../utils/format.js'
 
 export default function ImpactPage({
@@ -77,10 +78,10 @@ export default function ImpactPage({
           {(impact?.required_history_columns || []).map((column) => <code key={column}>{column}</code>)}
         </div>
         <div className="upload-actions history-upload-actions">
-          <a className="outline-button" href="/api/inventory/history-template" download>
+          <a className="outline-button" href={apiUrl('/api/inventory/history-template')} download>
             <Download size={15} /> History template
           </a>
-          <a className="outline-button" href="/api/inventory/history-demo" download>
+          <a className="outline-button" href={apiUrl('/api/inventory/history-demo')} download>
             <Download size={15} /> Demo history
           </a>
           <input
